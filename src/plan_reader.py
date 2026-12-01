@@ -114,7 +114,6 @@ ENTRY_EXTRA_KEYS = (
     "youtube_privacy",
     "youtube_category",
     "publish_at_msk",   # "HH:MM" по Москве; если задано — публикация откладывается до этого времени
-    "max_skip",
 )
 
 # Top-level frontmatter `month` must look like 2026-06.

@@ -122,10 +122,10 @@ channels:
 - tg
 - vk
 - dzen
+- max
 product: lapulya
 rubric: pet_care
 verbatim: true
-max_skip: true
 media:
 - path: assets/posts/2026-12/lapulya-dec3-doroga.png
   sha256: 72f0fe75e58c1bd80bc5055c2d22f0072ecb32700b25e62ca842842f911c519e
@@ -222,10 +222,10 @@ channels:
 - tg
 - vk
 - dzen
+- max
 product: diktum
 rubric: speech_tips
 verbatim: true
-max_skip: true
 media:
 - path: assets/posts/2026-12/diktum-dec5-rezultat.png
   sha256: cc05362a797dfa2095030465d065800817bb5234d4d52d873a2f4c0c68d61dfc
@@ -286,10 +286,10 @@ channels:
 - tg
 - vk
 - dzen
+- max
 product: vual-goroda
 rubric: new_product
 verbatim: true
-max_skip: true
 media:
 - path: assets/posts/2026-12/vual-dec8-odin-povorot.png
   sha256: 494005ab2a48c3142be1f152cc0073533d126fa289a78fc5ac42c82218cc8b7f
@@ -351,10 +351,10 @@ channels:
 - tg
 - vk
 - dzen
+- max
 product: listvia
 rubric: plant_care
 verbatim: true
-max_skip: true
 media:
 - path: assets/posts/2026-12/listvia-dec10-puansettiya.png
   sha256: 4df16e1cb3d057ce55e824e9b80b4417f8f591118f5a23006f0463a21c2b2e9d
@@ -417,10 +417,10 @@ channels:
 - tg
 - vk
 - dzen
+- max
 product: lucea
 rubric: reflection_tip
 verbatim: true
-max_skip: true
 media:
 - path: assets/posts/2026-12/lucea-dec12-priglasheniya.png
   sha256: 8b665012c2e2ca3c0793ff9af03d5f247c33bdd75a0d9266406a9712c3d5226f
@@ -483,10 +483,10 @@ channels:
 - tg
 - vk
 - dzen
+- max
 product: lapulya
 rubric: pet_care
 verbatim: true
-max_skip: true
 media:
 - path: assets/posts/2026-12/lapulya-dec15-gosti.png
   sha256: fac622c58c759705d9fa0336f3110e00121616462da9490ef647b59be0eebac8
@@ -550,10 +550,10 @@ channels:
 - tg
 - vk
 - dzen
+- max
 product: diktum
 rubric: speech_tips
 verbatim: true
-max_skip: true
 media:
 - path: assets/posts/2026-12/diktum-dec17-otzyv.png
   sha256: 431b2a32da4629fec97bf0e81e07d1a82ceffa250b99df11054562ef9bb8f568
@@ -617,10 +617,10 @@ channels:
 - tg
 - vk
 - dzen
+- max
 product: vual-goroda
 rubric: new_product
 verbatim: true
-max_skip: true
 media:
 - path: assets/posts/2026-12/vual-dec19-gorodskaya-detal.png
   sha256: 7465df6cae23cf43a81744f1fcf19bca1d27fbae3dc995b79b7086f0ff0edf27
@@ -681,10 +681,10 @@ channels:
 - tg
 - vk
 - dzen
+- max
 product: listvia
 rubric: plant_care
 verbatim: true
-max_skip: true
 media:
 - path: assets/posts/2026-12/listvia-dec22-proverka-poliva.png
   sha256: f616b888eea7ed5dece09e46e1fbf3286d207dec6296897465ad3b658d55aa8d
@@ -712,10 +712,10 @@ channels:
 - tg
 - vk
 - dzen
+- max
 product: lucea
 rubric: reflection_tip
 verbatim: true
-max_skip: true
 media:
 - path: assets/posts/2026-12/lucea-dec24-svobodnoe-utro.png
   sha256: 9ded66897d68d596d7a183e3910e96125390501e36271bb380bde8278eebc609
@@ -741,10 +741,10 @@ channels:
 - tg
 - vk
 - dzen
+- max
 product: lapulya
 rubric: pet_care
 verbatim: true
-max_skip: true
 media:
 - path: assets/posts/2026-12/lapulya-dec26-salyut.png
   sha256: e8c01f22b4f59068feabe310b63a1aa94466a0ea4accd55dd9956e8d1af2ac61
@@ -772,10 +772,10 @@ channels:
 - tg
 - vk
 - dzen
+- max
 product: diktum
 rubric: speech_tips
 verbatim: true
-max_skip: true
 media:
 - path: assets/posts/2026-12/diktum-dec29-lichnyy-vopros.png
   sha256: 7ef068255c0ca2d3c05ecbb47cbc883c26ce95393d9c0f1fd9ddb9086b71f3dc
@@ -803,10 +803,10 @@ channels:
 - tg
 - vk
 - dzen
+- max
 product: vual-goroda
 rubric: new_product
 verbatim: true
-max_skip: true
 media:
 - path: assets/posts/2026-12/vual-dec31-marshrut-dlya-dvoikh.png
   sha256: db52138e93ee8bd08cd9a071b66a72b456b18aa5402cb08e984d130e705520dc
