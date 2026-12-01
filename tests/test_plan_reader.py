@@ -405,3 +405,12 @@ def test_get_today_entry_still_returns_single_for_backward_compat(fixtures_dir: 
     entry = get_today_entry(plan, _dt_p2.date(2026, 6, 15))
     assert entry is not None
     assert entry.slug == "centry-jun15-morning"   # FIRST match
+
+
+def test_max_opt_out_reaches_plan_entry_extras(sample_plan_text: str) -> None:
+    text = sample_plan_text.replace(
+        "status: draft", "status: draft\nmax_skip: true", 1
+    )
+    entry = parse_plan_text(text, Path("inline.md")).entries[0]
+
+    assert entry.extras["max_skip"] is True
