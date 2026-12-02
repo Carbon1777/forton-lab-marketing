@@ -211,10 +211,17 @@
         "sum": 0
       },
       "ru": {
-        "count": 7,
+        "count": 8,
+        "histogram": [
+          0,
+          0,
+          0,
+          1,
+          7
+        ],
         "no_text": 5,
         "no_text_sum": 25,
-        "sum": 35
+        "sum": 39
       }
     },
     "rustore": {
