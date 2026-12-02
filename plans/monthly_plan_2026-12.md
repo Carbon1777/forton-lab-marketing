@@ -63,7 +63,7 @@ media:
 - path: assets/video/diktum-promo-04-vyzov.mp4
   sha256: d7fa8a48299ab7579b29add48eaa13d97eae148a2a6b1388f1a18fa040702238
   role: video
-status: scheduled
+status: published
 publish_at_msk: '20:00'
 youtube_title: Каждый день — новое задание для речи
 youtube_tags:
@@ -76,6 +76,7 @@ youtube_tags:
 - скороговорки
 scheduled_for: '20:00'
 scheduled_at: '2026-12-02T15:25:57.728377+00:00'
+published_at: '2026-12-02T17:04:56.327994+00:00'
 ```
 
 Пересказ, скороговорки, импровизация на случайную тему, аргументация тезиса. Каждый день — новое задание под твой уровень, быстрый разбор от ИИ и стрик, который не хочется прерывать. Начни сегодня: diktumweb.ru
