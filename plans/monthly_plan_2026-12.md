@@ -133,7 +133,8 @@ media:
 - path: assets/posts/2026-12/lapulya-dec3-doroga.png
   sha256: 72f0fe75e58c1bd80bc5055c2d22f0072ecb32700b25e62ca842842f911c519e
   role: image
-status: draft
+status: published
+published_at: '2026-12-03T09:04:05.683970+00:00'
 ```
 
 Перед поездкой ящик с вещами питомца легко высыпать в одну сумку. А потом на первой остановке долго искать поводок под пачкой корма. 🐾
