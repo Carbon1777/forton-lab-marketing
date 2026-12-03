@@ -99,7 +99,7 @@ media:
 - path: assets/video/vual-r5-relic.mp4
   sha256: 1f51f337fe7e06483ca9f43ace900a3c401cf3c77384dbf839a585e70391b6fc
   role: video
-status: scheduled
+status: published
 publish_at_msk: '20:00'
 youtube_title: Таких в России будет 500. У меня — тридцать седьмая
 youtube_tags:
@@ -109,6 +109,7 @@ youtube_tags:
 - игра
 scheduled_for: '20:00'
 scheduled_at: '2026-12-03T15:26:17.697806+00:00'
+published_at: '2026-12-03T17:04:29.768789+00:00'
 ```
 
 Нумерованные реликвии: 500 штук на всю Россию, у каждой свой номер. Не купить — только найти: три места, одна загадка, один шанс в день.
