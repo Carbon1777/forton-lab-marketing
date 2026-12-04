@@ -26,9 +26,8 @@ publish_at_msk: '20:00'
 rubric: promo_video
 slug: diktum-promo-05-rangi
 status: draft
-tg_delivery: uncertain
-tg_uncertain_reason: 'ConnectionError: (''Connection aborted.'', ConnectionResetError(104,
-  ''Connection reset by peer''))'
+tg_delivery: resent
+tg_resent_at: '2026-12-04T17:21:12.352128+00:00'
 title: diktum-promo-05-rangi
 video: assets/video/diktum-promo-05-rangi.mp4
 vk_post_id: 221
