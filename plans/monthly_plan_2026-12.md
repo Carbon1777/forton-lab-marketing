@@ -170,7 +170,7 @@ media:
 - path: assets/video/diktum-promo-05-rangi.mp4
   sha256: 02361530cdae0c58b95ff98b8adb3fdabdd2b50aeb795fae5225bc4f37797511
   role: video
-status: draft
+status: scheduled
 publish_at_msk: '20:00'
 youtube_title: Из Новичка в Легенду — за свою речь
 youtube_tags:
@@ -181,6 +181,8 @@ youtube_tags:
 - саморазвитие
 - ораторскоемастерство
 - мотивация
+scheduled_for: '20:00'
+scheduled_at: '2026-12-04T15:04:15.755234+00:00'
 ```
 
 Тренировать речь можно как игру: 5 рангов от Новичка до Легенды, XP за каждую запись и 19 достижений за стрики, объём и качество. Видишь свой прогресс — хочется возвращаться. Загляни: diktumweb.ru
