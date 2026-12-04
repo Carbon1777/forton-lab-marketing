@@ -145,20 +145,50 @@ def test_main_400_exits_one(repo, monkeypatch):
     assert tg_post.main() == 1
 
 
-def test_post_missing_after_error_is_never_resent_but_owner_notified(repo, monkeypatch):
-    """Telegram может доставить позже (13.11: ошибка 20:05, пост 20:10) — повтор дал бы дубль."""
+def test_missing_video_is_retried_once_and_records_delivery(repo, monkeypatch):
     monkeypatch.setattr(tg_post, "_verify_after_transient", lambda *a, **k: False)
-    sent = []
-    monkeypatch.setattr(tg_post, "_notify_owner", lambda text: sent.append(text))
+    notify = MagicMock()
+    monkeypatch.setattr(tg_post, "_notify_owner", notify)
+    post_mock = MagicMock(side_effect=[requests.ConnectionError("reset"), _ok_resp()])
+    monkeypatch.setattr(tg_post.requests, "post", post_mock)
+
+    path = tg_post.publish_one(_write_video_post(repo["queue"]), "tok", "@chan")
+
+    assert post_mock.call_count == 2
+    metadata = frontmatter.load(path).metadata
+    assert metadata["tg_delivery"] == "retried"
+    assert metadata["tg_message_id"] == 123
+    notify.assert_not_called()
+
+
+def test_retry_failure_notifies_owner_without_a_third_send(repo, monkeypatch):
+    monkeypatch.setattr(tg_post, "_verify_after_transient", lambda *a, **k: False)
+    notify = MagicMock()
+    monkeypatch.setattr(tg_post, "_notify_owner", notify)
     post_mock = MagicMock(return_value=_resp_raising(504))
-    monkeypatch.setattr("src.tg_post.requests.post", post_mock)
+    monkeypatch.setattr(tg_post.requests, "post", post_mock)
+
+    path = tg_post.publish_one(_write_video_post(repo["queue"]), "tok", "@chan")
+
+    assert post_mock.call_count == 2
+    assert frontmatter.load(path).metadata["tg_delivery"] == "uncertain"
+    notify.assert_called_once()
+
+
+def test_split_caption_failure_never_reuploads_video(repo, monkeypatch):
+    monkeypatch.setattr(tg_post, "_verify_after_transient", lambda *a, **k: False)
+    send_video = MagicMock(return_value={"ok": True, "result": {"message_id": 123}})
+    send_text = MagicMock(side_effect=requests.ConnectionError("reset"))
+    monkeypatch.setattr(tg_post, "tg_post_video", send_video)
+    monkeypatch.setattr(tg_post, "tg_post_text", send_text)
     src = _write_video_post(repo["queue"])
+    src.write_text(src.read_text().replace("Тело поста.", "а" * 1100))
 
-    new_path = tg_post.publish_one(src, "tok", "@chan")
+    path = tg_post.publish_one(src, "tok", "@chan")
 
-    assert post_mock.call_count == 1                       # без повтора
-    assert frontmatter.load(new_path).metadata.get("tg_delivery") == "uncertain"
-    assert sent and "нет в канале" in sent[0]
+    send_video.assert_called_once()
+    send_text.assert_called_once()
+    assert frontmatter.load(path).metadata["tg_delivery"] == "uncertain"
 
 
 def test_post_appearing_late_in_channel_is_marked_delivered_late(repo, monkeypatch):
@@ -177,8 +207,8 @@ def test_post_appearing_late_in_channel_is_marked_delivered_late(repo, monkeypat
 
 
 def test_verify_polls_public_page_until_window_ends(monkeypatch):
-    absent = MagicMock(status_code=200, text="<div>Другой пост</div>")
-    present = MagicMock(status_code=200, text="<div>Обычный чат забывает тебя к утру. Lucea — нет.</div>")
+    absent = MagicMock(status_code=200, text='<div data-post="fortonlab/123">Другой пост</div>')
+    present = MagicMock(status_code=200, text='<div data-post="fortonlab/124">Обычный чат забывает тебя к утру. Lucea — нет.</div>')
     pages = iter([absent, absent, present])
     monkeypatch.setattr("src.tg_post.requests.get", lambda *a, **k: next(pages))
     monkeypatch.setattr("src.tg_post.time.sleep", lambda s: None)
@@ -194,6 +224,14 @@ def test_verify_polls_public_page_until_window_ends(monkeypatch):
     t2 = iter(range(0, 10000, 100))
     monkeypatch.setattr("src.tg_post.time.monotonic", lambda: next(t2))
     assert tg_post._verify_after_transient("Обычный чат", 300, 1) is None
+
+
+def test_http_200_without_channel_messages_is_not_evidence_of_absence(monkeypatch):
+    page = MagicMock(status_code=200, text="<html>Telegram login</html>")
+    monkeypatch.setattr(tg_post.requests, "get", MagicMock(return_value=page))
+    monkeypatch.setattr(tg_post.time, "sleep", lambda _: None)
+
+    assert tg_post._verify_after_transient("Текст поста", 0, 0) is None
 
 
 def test_uncertain_reason_never_contains_bot_token(repo, monkeypatch):

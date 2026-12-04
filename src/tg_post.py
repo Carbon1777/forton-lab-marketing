@@ -284,7 +284,7 @@ def _move_uncertain_to_published(
     post: frontmatter.Post, post_path: Path, kind: str, exc: BaseException,
     verified: bool = False,
 ) -> Path:
-    """Handle a transient send error: move the queue file to published/ (so
+    """Handle an unconfirmed send: move the queue file to published/ (so
     VK/YouTube/commit/report downstream still run), tag the frontmatter with
     ``tg_delivery: uncertain`` + a short reason, and warn loudly so the channel
     is verified by hand. Does NOT raise — this post is not counted as a failure.
@@ -294,18 +294,14 @@ def _move_uncertain_to_published(
     report. This path keeps the pipeline alive on transient TG hiccups.
     """
     new_path = _move_to_published(post_path)
-    post.metadata["tg_delivery"] = "delivered_late" if verified else "uncertain"
+    delivery = "delivered_late" if verified else "uncertain"
+    post.metadata["tg_delivery"] = delivery
     post.metadata["tg_uncertain_reason"] = _scrub(f"{type(exc).__name__}: {str(exc)[:180]}")
     with new_path.open("w", encoding="utf-8") as f:
         f.write(frontmatter.dumps(post))
     sys.stderr.write(
-        f"WARN: {post_path.name}: transient TG error on {kind} send "
-        f"({type(exc).__name__}); assuming delivered, moved to "
-        f"published/{new_path.name}. VERIFY the channel manually.\n"
-    )
-    print(
-        f"⚠ {post_path.name} → published/{new_path.name} "
-        f"(tg_delivery=uncertain, kind={kind}) — проверь канал вручную"
+        f"INFO: {post_path.name} → published/{new_path.name} "
+        f"(tg_delivery={delivery}, kind={kind}, error={type(exc).__name__})\n"
     )
     return new_path
 
@@ -321,9 +317,8 @@ def _verify_after_transient(body: str, window_s: float | None = None,
     (t.me/s/<канал>, без токенов): True — пост появился, False — не появился за
     окно, None — проверить не удалось.
 
-    Telegram иногда отвечает 504, а видео доставляет позже (13.11.2026: ошибка в
-    20:05, пост №183 появился в 20:10; 16.06 — аналогично). Поэтому НЕ повторяем
-    отправку (повтор дал бы дубль), а только ждём и сообщаем владельцу.
+    Telegram иногда отвечает 504, а видео доставляет позже. Отсутствие
+    подтверждается только доступной лентой канала к концу окна проверки.
     """
     snippet = _norm(body)[:45]
     if not snippet:
@@ -332,19 +327,20 @@ def _verify_after_transient(body: str, window_s: float | None = None,
     interval_s = float(os.environ.get("TG_VERIFY_INTERVAL_S", "45")) if interval_s is None else interval_s
     channel = os.environ.get("TG_PUBLIC_CHANNEL", "fortonlab")
     deadline = time.monotonic() + window_s
-    reachable = False
+    message_marker = re.compile(rf'data-post=["\']{re.escape(channel)}/\d+["\']', re.I)
     while True:
         time.sleep(min(interval_s, max(0.0, deadline - time.monotonic())) if window_s else 0)
+        feed_readable = False
         try:
-            r = requests.get(f"https://t.me/s/{channel}", timeout=20)
-            if r.status_code == 200:
-                reachable = True
+            r = requests.get(f"https://t.me/s/{channel}", headers={"Cache-Control": "no-cache"}, timeout=20)
+            if r.status_code == 200 and message_marker.search(r.text):
+                feed_readable = True
                 if snippet in _norm(r.text):
                     return True
         except requests.exceptions.RequestException:
             pass
         if time.monotonic() >= deadline:
-            return False if reachable else None
+            return False if feed_readable else None
 
 
 def _notify_owner(text: str) -> None:
@@ -408,7 +404,7 @@ def publish_one(post_path: Path, token: str, chat_id: str) -> Path:
     # send the media with an EMPTY caption and the full body as a follow-up
     # sendMessage — visually identical to a normal captioned post (image on
     # top, text below), just delivered as two API calls.
-    split_caption = len(body) > TG_CAPTION_LIMIT
+    split_caption = kind != "text" and len(body) > TG_CAPTION_LIMIT
     caption = "" if split_caption else body
 
     def _send() -> dict:
@@ -434,6 +430,7 @@ def publish_one(post_path: Path, token: str, chat_id: str) -> Path:
             )
         return tg_post_text(token, chat_id, body)
 
+    retried = False
     try:
         result = _send()
     except requests.exceptions.RequestException as exc:
@@ -447,12 +444,26 @@ def publish_one(post_path: Path, token: str, chat_id: str) -> Path:
         verdict = _verify_after_transient(body)
         if verdict is True:
             return _move_uncertain_to_published(post, post_path, kind, exc, verified=True)
-        _notify_owner(
-            f"⚠️ Telegram: {post_path.name} — ошибка отправки, и поста "
-            + ("нет в канале спустя 6 минут" if verdict is False else "не удалось проверить в канале")
-            + ". Остальные каналы вышли. Проверь канал; если поста нет, скажи Claude «досылай в телеграм»."
-        )
-        return _move_uncertain_to_published(post, post_path, kind, exc)
+        result = None
+        # У раздельной отправки фото/видео могло выйти без подписи. Проверка
+        # текста в таком случае не даёт оснований повторять загрузку медиа.
+        if verdict is False and not split_caption:
+            print(f"INFO: {post_path.name}: post absent from Telegram feed; retrying once")
+            try:
+                result = _send()
+                retried = result.get("ok", False)
+            except requests.exceptions.RequestException as retry_exc:
+                exc = retry_exc
+                if _is_transient_send_error(retry_exc):
+                    verdict = _verify_after_transient(body, window_s=120)
+                    if verdict is True:
+                        return _move_uncertain_to_published(post, post_path, kind, exc, verified=True)
+        if not retried:
+            _notify_owner(
+                f"⚠️ Telegram: не подтверждена доставка {post_path.name}. "
+                "Остальные каналы обрабатываются отдельно. Проверь Telegram перед досылкой."
+            )
+            return _move_uncertain_to_published(post, post_path, kind, exc)
 
     if not result.get("ok"):
         raise RuntimeError(f"Telegram API returned not-ok: {result}")
@@ -463,6 +474,9 @@ def publish_one(post_path: Path, token: str, chat_id: str) -> Path:
     PUBLISHED_DIR.mkdir(parents=True, exist_ok=True)
     post_path.rename(new_path)
     msg_id = result["result"]["message_id"]
+    if retried:
+        post.metadata.update(tg_delivery="retried", tg_message_id=msg_id)
+        new_path.write_text(frontmatter.dumps(post), encoding="utf-8")
     print(f"✓ {post_path.name} → published/{new_name} (msg_id={msg_id}, kind={kind})")
     return new_path
 

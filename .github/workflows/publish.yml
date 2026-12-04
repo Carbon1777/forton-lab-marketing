@@ -25,7 +25,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30   # Telegram verification + one retry must leave time for downstream channels.
     steps:
       - name: Checkout
         uses: actions/checkout@v5
