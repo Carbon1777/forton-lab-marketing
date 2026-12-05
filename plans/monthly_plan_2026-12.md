@@ -240,7 +240,8 @@ media:
 - path: assets/posts/2026-12/diktum-dec5-rezultat.png
   sha256: cc05362a797dfa2095030465d065800817bb5234d4d52d873a2f4c0c68d61dfc
   role: image
-status: draft
+status: published
+published_at: '2026-12-05T09:16:52.469605+00:00'
 ```
 
 В записи слышно, как звучит голос. В расшифровке видно другое: сколько слов ушло на предысторию до того, как ты назвал результат. 🎙
