@@ -206,7 +206,7 @@ media:
 - path: assets/video/vual-r4-companion.mp4
   sha256: 0acfc729c5b5a51eb3465b0a05f39d6a7ae4f15720475bff9e70a14f2e44136f
   role: video
-status: scheduled
+status: published
 publish_at_msk: '20:00'
 youtube_title: Он вырос, потому что я гуляла
 youtube_tags:
@@ -216,6 +216,7 @@ youtube_tags:
 - игра
 scheduled_for: '20:00'
 scheduled_at: '2026-12-05T15:04:58.689870+00:00'
+published_at: '2026-12-05T17:04:39.727511+00:00'
 ```
 
 Спутник гуляет с тобой: растёт от новых мест, сам чует клады и не грустит, если ты пропустил день.
