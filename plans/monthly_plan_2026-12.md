@@ -275,7 +275,7 @@ media:
 - path: assets/video/diktum-promo-06-uslyshat.mp4
   sha256: aae150641b0f82277dad2367d77771664b28c8aa1f3b789f223521db61ff6bd3
   role: video
-status: scheduled
+status: published
 publish_at_msk: '20:00'
 youtube_title: Ты никогда не слышал себя со стороны
 youtube_tags:
@@ -288,6 +288,7 @@ youtube_tags:
 - красиваяречь
 scheduled_for: '20:00'
 scheduled_at: '2026-12-07T15:16:12.856417+00:00'
+published_at: '2026-12-07T17:05:10.542672+00:00'
 ```
 
 Другие слышат твою речь иначе, чем ты сам. Запиши монолог — Diktum покажет паразиты, темп и паузы, даст оценку и рекомендации с цитатами из твоей записи. Услышь себя со стороны: diktumweb.ru
