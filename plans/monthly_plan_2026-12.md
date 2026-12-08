@@ -392,6 +392,45 @@ status: draft
 
 #Листвия #Пуансеттия #КомнатныеРастения
 
+## 2026-12-10
+
+```yaml
+slug: vual-r7-wrong-turn
+channels:
+- tg
+- vk
+- dzen
+- yt
+- ig
+- fb
+- rutube
+product: forton-lab
+rubric: new_product
+verbatim: true
+media:
+- path: assets/video/vual-r7-wrong-turn.mp4
+  sha256: 82d770a069a54ef35dfbecc97005b8a1bf1c621a1321d300d1f0b601ce19a219
+  role: video
+status: scheduled
+publish_at_msk: '20:00'
+scheduled_for: '20:00'
+scheduled_at: '2026-12-08T14:59:03.182395+00:00'
+title: Не туда!
+youtube_title: Не туда! | Вуаль города
+youtube_tags:
+- Вуаль города
+- игра для прогулок
+- ПоискКладов
+- Прогулки
+youtube_privacy: public
+```
+
+А если пойти не туда? Разыскиваем малый клад в «Вуали города». Метры растут, на экране «Холоднее». Разворачиваемся — «Теплее». У ларчика останавливаемся и смотрим, что внутри.
+
+Лист ожидания игры — https://vualgoroda.ru/?utm_source=fl&utm_content=r7-wrong-turn#waitlist
+
+#ВуальГорода #ПоискКладов #Прогулки
+
 ## 2026-12-11
 ```yaml
 slug: lapulya-promo-02-shchenok
@@ -458,6 +497,45 @@ Lucea — luceaweb.ru · 18+
 
 #Lucea #Самопознание #ЛичныеГраницы
 
+## 2026-12-12
+
+```yaml
+slug: vual-r8-daily-chest
+channels:
+- tg
+- vk
+- dzen
+- yt
+- ig
+- fb
+- rutube
+product: forton-lab
+rubric: new_product
+verbatim: true
+media:
+- path: assets/video/vual-r8-daily-chest.mp4
+  sha256: 901cc2cffa84bfae3c2ad2d8a8b46aac3fd70019cc6e5509d95cbd8b8773f0ef
+  role: video
+status: scheduled
+publish_at_msk: '20:00'
+scheduled_for: '20:00'
+scheduled_at: '2026-12-08T14:59:03.192462+00:00'
+title: До 23:59. Что в ларчике?
+youtube_title: До 23:59. Что в ларчике? | Вуаль города
+youtube_tags:
+- Вуаль города
+- игра для прогулок
+- КладДня
+- ИгрыДляПрогулок
+youtube_privacy: public
+```
+
+Клад дня ждёт на карте до 23:59. У этого ларчика секрет под крышкой. Открываем его в «Вуали города» и смотрим, что означают две грани рядом с находкой.
+
+Лист ожидания игры — https://vualgoroda.ru/?utm_source=fl&utm_content=r8-daily-chest#waitlist
+
+#ВуальГорода #КладДня #ИгрыДляПрогулок
+
 ## 2026-12-14
 ```yaml
 slug: lapulya-promo-03-semya
@@ -523,6 +601,45 @@ status: draft
 Лапуля — lapulyaweb.ru
 
 #Лапуля #ПоведениеПитомцев #УходЗаПитомцами
+
+## 2026-12-15
+
+```yaml
+slug: vual-r9-workshop-compass
+channels:
+- tg
+- vk
+- dzen
+- yt
+- ig
+- fb
+- rutube
+product: forton-lab
+rubric: new_product
+verbatim: true
+media:
+- path: assets/video/vual-r9-workshop-compass.mp4
+  sha256: 522ae4c32b8641ea235479576ddcad8756b9e4dffd1bf8c845ab0bdd100fe8aa
+  role: video
+status: scheduled
+publish_at_msk: '20:00'
+scheduled_for: '20:00'
+scheduled_at: '2026-12-08T14:59:03.201142+00:00'
+title: Шесть камешков. Что получится?
+youtube_title: Шесть камешков. Что получится? | Вуаль города
+youtube_tags:
+- Вуаль города
+- игра для прогулок
+- Мастерская
+- Крафт
+youtube_privacy: public
+```
+
+Шесть камешков, четыре монеты и тридцать искр. Что из них сварить? В Мастерской «Вуали города» есть такой рецепт. Через 45 минут забираем Компас первооткрывателя и ставим его в Музей.
+
+Лист ожидания игры — https://vualgoroda.ru/?utm_source=fl&utm_content=r9-workshop-compass#waitlist
+
+#ВуальГорода #Мастерская #Крафт
 
 ## 2026-12-16
 ```yaml
@@ -591,6 +708,45 @@ Diktum — diktumweb.ru
 
 #Diktum #ОбратнаяСвязь #ПубличныеВыступления
 
+## 2026-12-17
+
+```yaml
+slug: vual-r10-captain-fox
+channels:
+- tg
+- vk
+- dzen
+- yt
+- ig
+- fb
+- rutube
+product: forton-lab
+rubric: new_product
+verbatim: true
+media:
+- path: assets/video/vual-r10-captain-fox.mp4
+  sha256: 3e3fb37785dd20b698f4144ffb16ccbab4b66fff3fa8ad43e114ecfbb9821724
+  role: video
+status: scheduled
+publish_at_msk: '20:00'
+scheduled_for: '20:00'
+scheduled_at: '2026-12-08T14:59:03.212359+00:00'
+title: Как лис стал капитаном
+youtube_title: Как лис стал капитаном | Вуаль города
+youtube_tags:
+- Вуаль города
+- игра для прогулок
+- Лис
+- ИгрыДляПрогулок
+youtube_privacy: public
+```
+
+Где лис заработал капитанскую фуражку — в парке или на набережной? Примеряем два наряда в «Вуали города» и выбираем, в чём Рыжик пойдёт гулять.
+
+Лист ожидания игры — https://vualgoroda.ru/?utm_source=fl&utm_content=r10-captain-fox#waitlist
+
+#ВуальГорода #Лис #ИгрыДляПрогулок
+
 ## 2026-12-18
 ```yaml
 slug: lapulya-promo-05-vrach
@@ -655,6 +811,45 @@ status: draft
 Вуаль города — vualgoroda.ru
 
 #ВуальГорода #Геоигра #ГородскиеНаходки
+
+## 2026-12-19
+
+```yaml
+slug: vual-r11-paw-trail
+channels:
+- tg
+- vk
+- dzen
+- yt
+- ig
+- fb
+- rutube
+product: forton-lab
+rubric: new_product
+verbatim: true
+media:
+- path: assets/video/vual-r11-paw-trail.mp4
+  sha256: f62d85435af73de8aaa07a8ccefc8bb7d42bf263fee890a9cc7edc9ad3dbfb60
+  role: video
+status: scheduled
+publish_at_msk: '20:00'
+scheduled_for: '20:00'
+scheduled_at: '2026-12-08T14:59:03.225650+00:00'
+title: Кто оставил лапу на карте?
+youtube_title: Кто оставил лапу на карте? | Вуаль города
+youtube_tags:
+- Вуаль города
+- игра для прогулок
+- Спутник
+- ПоискКладов
+youtube_privacy: public
+```
+
+Видишь лапу под вуалью? Это Рыжик учуял клад. Показываем, как лис растёт после прогулок по новым местам и куда вложить свободное очко, чтобы развить его Нюх.
+
+Лист ожидания игры — https://vualgoroda.ru/?utm_source=fl&utm_content=r11-paw-trail#waitlist
+
+#ВуальГорода #Спутник #ПоискКладов
 
 ## 2026-12-21
 ```yaml
