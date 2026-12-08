@@ -17,10 +17,8 @@ media:
 - path: assets/video/vual-r11-paw-trail.mp4
   sha256: f62d85435af73de8aaa07a8ccefc8bb7d42bf263fee890a9cc7edc9ad3dbfb60
   role: video
-status: scheduled
+status: draft
 publish_at_msk: '20:00'
-scheduled_for: '20:00'
-scheduled_at: '2026-12-08T14:59:03.225650+00:00'
 title: Кто оставил лапу на карте?
 youtube_title: Кто оставил лапу на карте? | Вуаль города
 youtube_tags:

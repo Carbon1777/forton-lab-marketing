@@ -17,10 +17,8 @@ media:
 - path: assets/video/vual-r8-daily-chest.mp4
   sha256: 901cc2cffa84bfae3c2ad2d8a8b46aac3fd70019cc6e5509d95cbd8b8773f0ef
   role: video
-status: scheduled
+status: draft
 publish_at_msk: '20:00'
-scheduled_for: '20:00'
-scheduled_at: '2026-12-08T14:59:03.192462+00:00'
 title: До 23:59. Что в ларчике?
 youtube_title: До 23:59. Что в ларчике? | Вуаль города
 youtube_tags:

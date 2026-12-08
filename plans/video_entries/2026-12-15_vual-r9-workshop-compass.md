@@ -17,10 +17,8 @@ media:
 - path: assets/video/vual-r9-workshop-compass.mp4
   sha256: 522ae4c32b8641ea235479576ddcad8756b9e4dffd1bf8c845ab0bdd100fe8aa
   role: video
-status: scheduled
+status: draft
 publish_at_msk: '20:00'
-scheduled_for: '20:00'
-scheduled_at: '2026-12-08T14:59:03.201142+00:00'
 title: Шесть камешков. Что получится?
 youtube_title: Шесть камешков. Что получится? | Вуаль города
 youtube_tags:
