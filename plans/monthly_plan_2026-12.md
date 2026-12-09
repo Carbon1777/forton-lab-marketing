@@ -343,7 +343,7 @@ media:
 - path: assets/video/lapulya-promo-01-privivki.mp4
   sha256: 748ec0fd05927f3c0df97124310cfdeb4a1b7ee1d259205fe9ea52eb89d8dcb7
   role: video
-status: draft
+status: scheduled
 publish_at_msk: '20:00'
 youtube_title: Когда у питомца прививка?
 youtube_tags:
@@ -353,6 +353,8 @@ youtube_tags:
 - кошки
 - собаки
 - заботаопитомце
+scheduled_for: '20:00'
+scheduled_at: '2026-12-09T15:26:23.689336+00:00'
 ```
 
 Когда у питомца прививка?
