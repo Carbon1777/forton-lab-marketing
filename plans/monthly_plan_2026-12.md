@@ -415,7 +415,7 @@ media:
 - path: assets/video/vual-r7-wrong-turn.mp4
   sha256: 82d770a069a54ef35dfbecc97005b8a1bf1c621a1321d300d1f0b601ce19a219
   role: video
-status: draft
+status: scheduled
 publish_at_msk: '20:00'
 title: Не туда!
 youtube_title: Не туда! | Вуаль города
@@ -425,6 +425,8 @@ youtube_tags:
 - ПоискКладов
 - Прогулки
 youtube_privacy: public
+scheduled_for: '20:00'
+scheduled_at: '2026-12-10T16:14:12.387976+00:00'
 ```
 
 А если пойти не туда? Разыскиваем малый клад в «Вуали города». Метры растут, на экране «Холоднее». Разворачиваемся — «Теплее». У ларчика останавливаемся и смотрим, что внутри.
