@@ -454,7 +454,7 @@ media:
 - path: assets/video/lapulya-promo-02-shchenok.mp4
   sha256: 37f61282ed90a85ee4204a8272291e75ab7d0eda60e2325037cf6150ba297436
   role: video
-status: draft
+status: scheduled
 publish_at_msk: '20:00'
 youtube_title: Взял щенка? Что и когда делать?
 youtube_tags:
@@ -463,6 +463,8 @@ youtube_tags:
 - котёнок
 - первыепрививки
 - питомцы
+scheduled_for: '20:00'
+scheduled_at: '2026-12-11T16:06:00.102655+00:00'
 ```
 
 Взял щенка? Что и когда делать?
