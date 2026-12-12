@@ -12,6 +12,8 @@ fb_video_id: '4522934994591780'
 generated_at: '2026-12-12T15:02:16.732544+00:00'
 ig_media_id: '18146802334617678'
 image: null
+max_post_id: mid.ffffb6289efccad301a26ba61e312496
+max_posted_at: '2026-12-12T19:06:18.696553+00:00'
 media:
 - path: assets/video/vual-r8-daily-chest.mp4
   role: video
