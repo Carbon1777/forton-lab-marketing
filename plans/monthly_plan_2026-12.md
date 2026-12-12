@@ -525,7 +525,7 @@ media:
 - path: assets/video/vual-r8-daily-chest.mp4
   sha256: 901cc2cffa84bfae3c2ad2d8a8b46aac3fd70019cc6e5509d95cbd8b8773f0ef
   role: video
-status: scheduled
+status: published
 publish_at_msk: '20:00'
 title: До 23:59. Что в ларчике?
 youtube_title: До 23:59. Что в ларчике? | Вуаль города
@@ -537,6 +537,7 @@ youtube_tags:
 youtube_privacy: public
 scheduled_for: '20:00'
 scheduled_at: '2026-12-12T15:07:50.276618+00:00'
+published_at: '2026-12-12T17:06:31.117518+00:00'
 ```
 
 Клад дня ждёт на карте до 23:59. У этого ларчика секрет под крышкой. Открываем его в «Вуали города» и смотрим, что означают две грани рядом с находкой.
