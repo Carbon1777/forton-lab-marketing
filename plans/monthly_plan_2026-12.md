@@ -490,7 +490,8 @@ media:
 - path: assets/posts/2026-12/lucea-dec12-priglasheniya.png
   sha256: 8b665012c2e2ca3c0793ff9af03d5f247c33bdd75a0d9266406a9712c3d5226f
   role: image
-status: draft
+status: published
+published_at: '2026-12-12T09:01:07.197702+00:00'
 ```
 
 В декабре приглашения приходят пачкой. В чате уже выбирают время, а ты ещё не понял, хочется ли тебе вообще идти. ✨
