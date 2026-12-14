@@ -1,15 +1,4 @@
 {
-  "2026-W42": {
-    "diktum": {
-      "am_installs_total": 144
-    },
-    "lapulya": {
-      "am_installs_total": 25
-    },
-    "listvia": {
-      "am_installs_total": 73
-    }
-  },
   "2026-W43": {
     "diktum": {
       "am_installs_total": 158
@@ -106,6 +95,20 @@
     },
     "lucea": {
       "am_installs_total": 115
+    }
+  },
+  "2026-W50": {
+    "diktum": {
+      "am_installs_total": 165
+    },
+    "lapulya": {
+      "am_installs_total": 38
+    },
+    "listvia": {
+      "am_installs_total": 64
+    },
+    "lucea": {
+      "am_installs_total": 87
     }
   }
 }
