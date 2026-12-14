@@ -564,7 +564,7 @@ media:
 - path: assets/video/lapulya-promo-03-semya.mp4
   sha256: fbf29f74ff687aefd54c5d4b8a491ce5ef7fc143cf0d1b0755ce394127291b35
   role: video
-status: scheduled
+status: published
 publish_at_msk: '20:00'
 youtube_title: Кто сегодня кормит кота?
 youtube_tags:
@@ -575,6 +575,7 @@ youtube_tags:
 - заботаопитомце
 scheduled_for: '20:00'
 scheduled_at: '2026-12-14T15:04:00.481434+00:00'
+published_at: '2026-12-14T17:05:13.559557+00:00'
 ```
 
 Кто сегодня кормит кота?
