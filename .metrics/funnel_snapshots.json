@@ -1,12 +1,4 @@
 {
-  "2026-W42": {
-    "activated": 95,
-    "installs_ads": 0,
-    "installs_organic": 144,
-    "installs_total": 144,
-    "registrations": 153,
-    "week_start": "2026-10-12"
-  },
   "2026-W43": {
     "activated": 91,
     "installs_ads": 0,
@@ -62,5 +54,13 @@
     "installs_total": 227,
     "registrations": 240,
     "week_start": "2026-11-30"
+  },
+  "2026-W50": {
+    "activated": 101,
+    "installs_ads": 0,
+    "installs_organic": 165,
+    "installs_total": 165,
+    "registrations": 171,
+    "week_start": "2026-12-07"
   }
 }
