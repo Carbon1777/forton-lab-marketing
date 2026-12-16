@@ -674,7 +674,7 @@ media:
 - path: assets/video/lapulya-promo-04-sprosi.mp4
   sha256: 80e7b6783fa53d3af5382e5f7b2f1d5ec11739cd87ae2beb905682c38851073d
   role: video
-status: draft
+status: published
 publish_at_msk: '20:00'
 youtube_title: Когда была последняя прививка?
 youtube_tags:
@@ -684,6 +684,7 @@ youtube_tags:
 - ветпаспорт
 - кошки
 - собаки
+published_at: '2026-12-16T19:11:24.728264+00:00'
 ```
 
 Когда была последняя прививка?
