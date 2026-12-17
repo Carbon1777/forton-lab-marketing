@@ -744,7 +744,7 @@ media:
 - path: assets/video/vual-r10-captain-fox.mp4
   sha256: 3e3fb37785dd20b698f4144ffb16ccbab4b66fff3fa8ad43e114ecfbb9821724
   role: video
-status: scheduled
+status: published
 publish_at_msk: '20:00'
 title: Как лис стал капитаном
 youtube_title: Как лис стал капитаном | Вуаль города
@@ -756,6 +756,7 @@ youtube_tags:
 youtube_privacy: public
 scheduled_for: '20:00'
 scheduled_at: '2026-12-17T15:16:51.528814+00:00'
+published_at: '2026-12-17T17:05:36.572129+00:00'
 ```
 
 Где лис заработал капитанскую фуражку — в парке или на набережной? Примеряем два наряда в «Вуали города» и выбираем, в чём Рыжик пойдёт гулять.
