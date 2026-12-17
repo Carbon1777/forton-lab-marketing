@@ -709,7 +709,8 @@ media:
 - path: assets/posts/2026-12/diktum-dec17-otzyv.png
   sha256: 431b2a32da4629fec97bf0e81e07d1a82ceffa250b99df11054562ef9bb8f568
   role: image
-status: draft
+status: published
+published_at: '2026-12-17T11:54:23.115544+00:00'
 ```
 
 После выступления спрашиваешь «Ну как?», слышишь «Нормально» и остаёшься с тем же вопросом, с которым пришёл. 🎙
