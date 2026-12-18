@@ -783,7 +783,7 @@ media:
 - path: assets/video/lapulya-promo-05-vrach.mp4
   sha256: 7b65144cf341d6c5f03c1f934fbd6ee8e20f8ecdf7a70e8fab17afaab84f7212
   role: video
-status: scheduled
+status: published
 publish_at_msk: '20:00'
 youtube_title: К врачу — с одним файлом
 youtube_tags:
@@ -795,6 +795,7 @@ youtube_tags:
 - собаки
 scheduled_for: '20:00'
 scheduled_at: '2026-12-18T15:24:58.295744+00:00'
+published_at: '2026-12-18T17:05:55.604351+00:00'
 ```
 
 К врачу — с одним файлом
