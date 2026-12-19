@@ -161,13 +161,6 @@
       },
       "ru": {
         "count": 6,
-        "histogram": [
-          2,
-          0,
-          0,
-          0,
-          4
-        ],
         "no_text": 3,
         "no_text_sum": 8,
         "sum": 22
@@ -212,13 +205,6 @@
       },
       "ru": {
         "count": 8,
-        "histogram": [
-          0,
-          0,
-          0,
-          1,
-          7
-        ],
         "no_text": 5,
         "no_text_sum": 25,
         "sum": 39
