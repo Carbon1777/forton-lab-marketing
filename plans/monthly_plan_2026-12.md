@@ -820,7 +820,8 @@ media:
 - path: assets/posts/2026-12/vual-dec19-gorodskaya-detal.png
   sha256: 7465df6cae23cf43a81744f1fcf19bca1d27fbae3dc995b79b7086f0ff0edf27
   role: image
-status: draft
+status: published
+published_at: '2026-12-19T10:06:49.534836+00:00'
 ```
 
 У двух людей, которые гуляют по одной улице, в «Вуали города» могут появиться разные клады. Они личные: тебе не нужно спешить, чтобы открыть сундук раньше друга. 🎒
