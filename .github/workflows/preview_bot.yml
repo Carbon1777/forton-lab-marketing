@@ -96,3 +96,34 @@ jobs:
           REPO_NAME: ${{ github.event.repository.name }}
           PREVIEW_MODE: ${{ inputs.mode || 'regular' }}
         run: PYTHONPATH=. python -m src.preview_bot
+
+  video-19:
+    # После завершения poll черновик с правками уже сохранён в кэше.
+    # Прежний запуск в 20:00 остаётся резервом для статуса scheduled.
+    needs: poll
+    if: ${{ inputs.mode == 'video' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            src
+            plans
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install plan reader dependencies
+        run: |
+          grep -E '^(requests|python-frontmatter|PyYAML)==' requirements.txt > "$RUNNER_TEMP/plan-deps.txt"
+          python -m pip install -r "$RUNNER_TEMP/plan-deps.txt"
+      - name: Dispatch approved 19:00 MSK video
+        env:
+          BOT_DISPATCH_PAT: ${{ secrets.BOT_DISPATCH_PAT }}
+          REPO_OWNER: ${{ github.repository_owner }}
+          REPO_NAME: ${{ github.event.repository.name }}
+          TG_PLANNER_BOT_TOKEN: ${{ secrets.TG_PLANNER_BOT_TOKEN }}
+          TG_OWNER_CHAT_ID: ${{ secrets.TG_OWNER_CHAT_ID }}
+        run: python -m src.early_video
