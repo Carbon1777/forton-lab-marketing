@@ -1059,3 +1059,159 @@ status: draft
 Вуаль города — vualgoroda.ru
 
 #ВуальГорода #ИсторияМест #ГородскиеПрогулки
+
+## 2026-12-22
+
+```yaml
+slug: vual-r12-one-more
+channels:
+- tg
+- vk
+- dzen
+- yt
+- ig
+- fb
+- rutube
+product: forton-lab
+rubric: new_product
+verbatim: true
+media:
+- path: assets/video/vual-r12-one-more.mp4
+  sha256: a16aaf90adee1605f6b87bc8b2cf9933213a487c1afd7ceb6cd13d4e3b59de87
+  role: video
+status: draft
+publish_at_msk: '19:00'
+title: Ещё один клад и домой
+youtube_title: А что скрывает твой район? | Вуаль города
+youtube_tags:
+- Вуаль города
+- игра для прогулок
+- ПоискКладов
+- ГородскиеПрогулки
+youtube_privacy: public
+```
+
+Вышел на пять минут, увидел на карте ещё один ларчик и свернул. А ты бы пошёл за вторым или домой?
+
+В «Вуали города» улицы открываются там, где ты гуляешь. По пути можно найти игровые клады.
+
+Скачать игру бесплатно — https://vualgoroda.ru/?utm_source=fl&utm_content=r12-one-more
+
+#ВуальГорода #ПоискКладов #ГородскиеПрогулки
+
+## 2026-12-24
+
+```yaml
+slug: vual-r13-chistye-prudy
+channels:
+- tg
+- vk
+- dzen
+- yt
+- ig
+- fb
+- rutube
+product: forton-lab
+rubric: new_product
+verbatim: true
+media:
+- path: assets/video/vual-r13-chistye-prudy.mp4
+  sha256: 84466207fef6d04b18f993c358f3ba6000cbd3b290d4f5123ebb3f1c4919aafe
+  role: video
+status: draft
+publish_at_msk: '19:00'
+title: Тайна Чистых прудов
+youtube_title: Что спрятано у Чистых прудов? | Вуаль города
+youtube_tags:
+- Вуаль города
+- игра для прогулок
+- ЧистыеПруды
+- КладДня
+youtube_privacy: public
+```
+
+Клад дня исчезнет в полночь. На карте виден только район поиска, а до заветного ларчика ещё нужно дойти. Успеешь заметить его раньше меня?
+
+На этот раз в «Вуали города» гуляем у Чистых прудов.
+
+Скачать игру бесплатно — https://vualgoroda.ru/?utm_source=fl&utm_content=r13-chistye-prudy
+
+#ВуальГорода #ЧистыеПруды #КладДня
+
+## 2026-12-26
+
+```yaml
+slug: vual-r14-train
+channels:
+- tg
+- vk
+- dzen
+- yt
+- ig
+- fb
+- rutube
+product: forton-lab
+rubric: new_product
+verbatim: true
+media:
+- path: assets/video/vual-r14-train.mp4
+  sha256: a42c145966b50a10bfdbc2db6196ea0f981a60b36111262625d7cd60dad06b20
+  role: video
+status: draft
+publish_at_msk: '19:00'
+title: Что увёз поезд?
+youtube_title: Что увёз поезд? Запомни 9 предметов | Вуаль города
+youtube_tags:
+- Вуаль города
+- игра для прогулок
+- Загадка
+- НаВнимательность
+youtube_privacy: public
+```
+
+Девять сувениров, один поезд и пять секунд на ответ. Что стояло на полке до того, как там появился билет?
+
+Загадку придумали для ролика. Все девять сувениров можно найти в игровых кладах «Вуали города» на прогулке.
+
+Скачать игру бесплатно — https://vualgoroda.ru/?utm_source=fl&utm_content=r14-train
+
+#ВуальГорода #Загадка #НаВнимательность
+
+## 2026-12-29
+
+```yaml
+slug: vual-r15-ryzhik
+channels:
+- tg
+- vk
+- dzen
+- yt
+- ig
+- fb
+- rutube
+product: forton-lab
+rubric: new_product
+verbatim: true
+media:
+- path: assets/video/vual-r15-ryzhik.mp4
+  sha256: 577d1e2b52b1821b42e44394299003be04e04e5d96ee4e2fc098c179dc9bedea
+  role: video
+status: draft
+publish_at_msk: '19:00'
+title: Рыжик взял след
+youtube_title: Лис учуял клад. Видишь след лапы? | Вуаль города
+youtube_tags:
+- Вуаль города
+- игра для прогулок
+- Лис
+- ПоискКладов
+youtube_privacy: public
+```
+
+Рыжик заметил кое-что под вуалью. Сможешь разглядеть отпечаток лапы на карте до того, как появится подсказка?
+
+В «Вуали города» Рыжик — спутник. Он помогает искать клады на прогулках и растёт вместе с тобой.
+
+Скачать игру бесплатно — https://vualgoroda.ru/?utm_source=fl&utm_content=r15-ryzhik
+
+#ВуальГорода #Лис #ПоискКладов
