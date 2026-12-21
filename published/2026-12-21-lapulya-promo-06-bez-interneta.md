@@ -10,6 +10,7 @@ channels:
 daily_regen_count: 0
 fb_video_id: '1703276517811042'
 generated_at: '2026-12-21T15:02:43.447028+00:00'
+ig_media_id: '18117752965875325'
 image: null
 max_post_id: mid.ffffb6289efccad301a29990c5ab13fd
 max_posted_at: '2026-12-21T17:05:31.725934+00:00'
@@ -17,7 +18,7 @@ media:
 - path: assets/video/lapulya-promo-06-bez-interneta.mp4
   role: video
   sha256: 008e791a5dc7e332afe22b4e0e2300a2b0330651a71ada4f287fcd20bbca8c97
-meta_posted_at: '2026-12-21T17:06:23.589594+00:00'
+meta_posted_at: '2026-12-21T18:38:11.704101+00:00'
 plan_date: '2026-12-21'
 preview_message_id: 1871
 product: lapulya
