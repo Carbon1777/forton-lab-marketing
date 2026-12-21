@@ -289,3 +289,55 @@ def test_preview_mode_env(monkeypatch):
     assert preview_bot._preview_mode() == "video"
     monkeypatch.setenv("PREVIEW_MODE", "что-то")
     assert preview_bot._preview_mode() == "regular"
+
+
+def test_instagram_upload_processing_error_retries_with_new_container(tmp_path):
+    video = tmp_path / "v.mp4"
+    video.write_bytes(b"video")
+    containers = iter(["C1", "C2"])
+    calls = []
+
+    def fake_post(url, **kw):
+        if url.endswith("/IG/media"):
+            return _resp({"id": next(containers)})
+        if "rupload" in url and url.endswith("/C1"):
+            return _resp({"debug_info": {"type": "ProcessingFailedError", "retriable": False}}, 400)
+        if "rupload" in url and url.endswith("/C2"):
+            return _resp({"success": True})
+        if url.endswith("/IG/media_publish"):
+            calls.append(kw["data"]["creation_id"])
+            return _resp({"id": "M2"})
+        raise AssertionError(url)
+
+    with patch.object(meta_post.requests, "post", side_effect=fake_post), \
+         patch.object(meta_post.requests, "get", return_value=_resp({"status_code": "FINISHED"})):
+        assert meta_post.publish_instagram_reel(video, "cap", ig_user_id="IG", token="T",
+                                                sleep=lambda _: None) == "M2"
+    assert calls == ["C2"]
+
+
+def test_instagram_resend_targets_only_one_post_and_never_facebook(tmp_path, monkeypatch):
+    pub = tmp_path / "published"
+    pub.mkdir()
+    video = tmp_path / "v.mp4"
+    video.write_bytes(b"x")
+    for slug in ("target", "other"):
+        (pub / f"2026-12-21-{slug}.md").write_text(frontmatter.dumps(
+            frontmatter.Post("text", slug=slug, video="v.mp4", channels=["ig", "fb"])
+        ), encoding="utf-8")
+    monkeypatch.setattr(meta_post, "PUBLISHED_DIR", pub)
+    monkeypatch.setattr(meta_post, "REPO_ROOT", tmp_path)
+    monkeypatch.setenv("META_PAGE_TOKEN", "T")
+    monkeypatch.setenv("META_PAGE_ID", "P")
+    monkeypatch.setenv("META_IG_USER_ID", "IG")
+    monkeypatch.setattr(meta_post, "discover_page_assets", lambda *args: ("T", "IG"))
+    ig = MagicMock(return_value="M1")
+    fb = MagicMock()
+    monkeypatch.setattr(meta_post, "publish_instagram_reel", ig)
+    monkeypatch.setattr(meta_post, "publish_facebook_reel", fb)
+    assert meta_post.main(instagram_slug="target") == 0
+    assert meta_post.main(instagram_slug="target") == 0
+    ig.assert_called_once()
+    fb.assert_not_called()
+    assert frontmatter.load(pub / "2026-12-21-target.md").metadata["ig_media_id"] == "M1"
+    assert "ig_media_id" not in frontmatter.load(pub / "2026-12-21-other.md").metadata

@@ -30,6 +30,7 @@ frontmatter ``ig_media_id`` / ``fb_video_id`` / ``meta_posted_at``.
 """
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import os
 import re
@@ -56,6 +57,10 @@ HTTP_TIMEOUT = 120
 
 class MetaAPIError(Exception):
     """Любая ошибка Graph API. Токен в сообщение не попадает."""
+
+
+class MetaUploadProcessingError(MetaAPIError):
+    """Meta отклонила обработку загруженного медиа."""
 
 
 def env(name: str, default: str | None = None) -> str:
@@ -89,7 +94,11 @@ def _check(resp: requests.Response, what: str) -> dict:
         data = {}
     if resp.status_code >= 400 or "error" in data:
         err = data.get("error", {}) if isinstance(data, dict) else {}
-        raise MetaAPIError(
+        debug = data.get("debug_info") if isinstance(data, dict) else None
+        error_class = MetaAPIError
+        if what == "rupload" and isinstance(debug, dict) and debug.get("type") == "ProcessingFailedError":
+            error_class = MetaUploadProcessingError
+        raise error_class(
             f"{what}: HTTP {resp.status_code} code={err.get('code')} "
             f"sub={err.get('error_subcode')} msg={err.get('message', resp.text[:200])}"
         )
@@ -119,20 +128,27 @@ def _upload_bytes(url: str, token: str, video_path: Path) -> None:
 def publish_instagram_reel(video_path: Path, caption: str, *, ig_user_id: str,
                            token: str, sleep=time.sleep) -> str:
     ver = version()
-    r = requests.post(
-        f"{GRAPH}/{ver}/{ig_user_id}/media",
-        data={
-            "media_type": "REELS",
-            "upload_type": "resumable",
-            "caption": caption,
-            "share_to_feed": "true",
-            "access_token": token,
-        },
-        timeout=HTTP_TIMEOUT,
-    )
-    container_id = _check(r, "ig create container")["id"]
-
-    _upload_bytes(f"{RUPLOAD}/ig-api-upload/{ver}/{container_id}", token, video_path)
+    for attempt in range(2):
+        r = requests.post(
+            f"{GRAPH}/{ver}/{ig_user_id}/media",
+            data={
+                "media_type": "REELS",
+                "upload_type": "resumable",
+                "caption": caption,
+                "share_to_feed": "true",
+                "access_token": token,
+            },
+            timeout=HTTP_TIMEOUT,
+        )
+        container_id = _check(r, "ig create container")["id"]
+        try:
+            _upload_bytes(f"{RUPLOAD}/ig-api-upload/{ver}/{container_id}", token, video_path)
+            break
+        except MetaUploadProcessingError:
+            if attempt:
+                raise
+            print("Instagram: upload processing failed; creating a fresh container after 20s.")
+            sleep(20)
 
     waited = 0
     while True:
@@ -238,7 +254,7 @@ def discover_page_assets(page_id: str, token: str) -> tuple[str, str | None]:
 
 
 def publish_one(post_path: Path, *, token: str, page_id: str | None,
-                ig_user_id: str | None) -> list[str]:
+                ig_user_id: str | None, instagram_only: bool = False) -> list[str]:
     """Публикует недостающие каналы. Возвращает список ошибок (пусто = всё ок)."""
     post = frontmatter.load(post_path)
     video_path = (REPO_ROOT / post.metadata["video"]).resolve()
@@ -262,7 +278,7 @@ def publish_one(post_path: Path, *, token: str, page_id: str | None,
         except Exception as exc:  # один канал не должен ронять второй
             errors.append(f"ig: {exc}")
 
-    if _wants(post, "fb") and not post.metadata.get("fb_video_id"):
+    if not instagram_only and _wants(post, "fb") and not post.metadata.get("fb_video_id"):
         try:
             if not page_id:
                 raise KeyError("META_PAGE_ID is not set")
@@ -282,8 +298,22 @@ def publish_one(post_path: Path, *, token: str, page_id: str | None,
     return errors
 
 
-def main() -> int:
-    pending = find_pending_files()
+def main(instagram_slug: str | None = None) -> int:
+    if instagram_slug is None:
+        pending = find_pending_files()
+    else:
+        matches = [
+            path for path in PUBLISHED_DIR.glob("*.md")
+            if frontmatter.load(path).metadata.get("slug") == instagram_slug
+        ]
+        if len(matches) != 1:
+            sys.stderr.write("Instagram resend: expected exactly one matching post.\n")
+            return 1
+        post = frontmatter.load(matches[0])
+        if not post.metadata.get("video") or not _wants(post, "ig"):
+            sys.stderr.write("Instagram resend: post has no Instagram video.\n")
+            return 1
+        pending = [] if post.metadata.get("ig_media_id") else matches
     if not pending:
         print("Нет published/*.md с video и каналами ig/fb без id. Nothing to do.")
         return 0
@@ -291,7 +321,7 @@ def main() -> int:
     token = os.environ.get("META_PAGE_TOKEN")
     if not token:
         print("META_PAGE_TOKEN не задан — Meta пропускаем (Instagram/Facebook не настроены).")
-        return 0
+        return 1 if instagram_slug is not None else 0
     page_id = os.environ.get("META_PAGE_ID")
     ig_user_id = os.environ.get("META_IG_USER_ID")
     if page_id:
@@ -301,7 +331,8 @@ def main() -> int:
     failures = 0
     for p in pending:
         try:
-            errs = publish_one(p, token=token, page_id=page_id, ig_user_id=ig_user_id)
+            errs = publish_one(p, token=token, page_id=page_id, ig_user_id=ig_user_id,
+                               instagram_only=instagram_slug is not None)
         except Exception as exc:
             errs = [str(exc)]
         for e in errs:
@@ -311,4 +342,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--instagram-slug", help="Resend one published post to Instagram only")
+    sys.exit(main(instagram_slug=parser.parse_args().instagram_slug))
