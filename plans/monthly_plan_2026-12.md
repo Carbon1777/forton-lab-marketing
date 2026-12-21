@@ -892,7 +892,7 @@ media:
 - path: assets/video/lapulya-promo-06-bez-interneta.mp4
   sha256: 008e791a5dc7e332afe22b4e0e2300a2b0330651a71ada4f287fcd20bbca8c97
   role: video
-status: scheduled
+status: published
 publish_at_msk: '20:00'
 youtube_title: Нет интернета? Лапуля работает
 youtube_tags:
@@ -903,6 +903,7 @@ youtube_tags:
 - собаки
 scheduled_for: '20:00'
 scheduled_at: '2026-12-21T15:21:10.667200+00:00'
+published_at: '2026-12-21T17:06:24.341733+00:00'
 ```
 
 Нет интернета? Лапуля работает
