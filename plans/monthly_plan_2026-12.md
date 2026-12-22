@@ -928,7 +928,8 @@ media:
 - path: assets/posts/2026-12/listvia-dec22-proverka-poliva.png
   sha256: f616b888eea7ed5dece09e46e1fbf3286d207dec6296897465ad3b658d55aa8d
   role: image
-status: draft
+status: published
+published_at: '2026-12-22T11:20:58.719292+00:00'
 ```
 
 Перед отъездом хочется полить все горшки на всякий случай. Лучше пройтись по ним с двумя вопросами: кому уже пора и кто спокойно подождёт? 🌿
