@@ -1083,7 +1083,7 @@ media:
 - path: assets/video/vual-r12-one-more.mp4
   sha256: a16aaf90adee1605f6b87bc8b2cf9933213a487c1afd7ceb6cd13d4e3b59de87
   role: video
-status: scheduled
+status: published
 publish_at_msk: '19:00'
 title: Ещё один клад и домой
 youtube_title: А что скрывает твой район? | Вуаль города
@@ -1095,6 +1095,7 @@ youtube_tags:
 youtube_privacy: public
 scheduled_for: '19:00'
 scheduled_at: '2026-12-22T15:13:27.983317+00:00'
+published_at: '2026-12-22T16:03:12.813243+00:00'
 ```
 
 Вышел на пять минут, увидел на карте ещё один ларчик и свернул. А ты бы пошёл за вторым или домой?
