@@ -1126,7 +1126,7 @@ media:
 - path: assets/video/vual-r13-chistye-prudy.mp4
   sha256: 84466207fef6d04b18f993c358f3ba6000cbd3b290d4f5123ebb3f1c4919aafe
   role: video
-status: draft
+status: scheduled
 publish_at_msk: '19:00'
 title: Тайна Чистых прудов
 youtube_title: Что спрятано у Чистых прудов? | Вуаль города
@@ -1136,6 +1136,8 @@ youtube_tags:
 - ЧистыеПруды
 - КладДня
 youtube_privacy: public
+scheduled_for: '19:00'
+scheduled_at: '2026-12-24T15:21:36.373194+00:00'
 ```
 
 Клад дня исчезнет в полночь. На карте виден только район поиска, а до заветного ларчика ещё нужно дойти. Успеешь заметить его раньше меня?
