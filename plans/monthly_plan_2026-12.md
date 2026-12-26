@@ -990,7 +990,8 @@ media:
 - path: assets/posts/2026-12/lapulya-dec26-salyut.png
   sha256: e8c01f22b4f59068feabe310b63a1aa94466a0ea4accd55dd9956e8d1af2ac61
   role: image
-status: draft
+status: published
+published_at: '2026-12-26T10:26:09.148694+00:00'
 ```
 
 Когда за окном гремит, питомец может искать укрытие или попытаться убежать. Знакомое тихое место лучше подготовить заранее, чтобы в шумный момент у него уже был безопасный угол. 🐾
