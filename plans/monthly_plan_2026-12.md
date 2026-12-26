@@ -1169,7 +1169,7 @@ media:
 - path: assets/video/vual-r14-train.mp4
   sha256: a42c145966b50a10bfdbc2db6196ea0f981a60b36111262625d7cd60dad06b20
   role: video
-status: draft
+status: published
 publish_at_msk: '19:00'
 title: Что увёз поезд?
 youtube_title: Что увёз поезд? Запомни 9 предметов | Вуаль города
@@ -1179,6 +1179,7 @@ youtube_tags:
 - Загадка
 - НаВнимательность
 youtube_privacy: public
+published_at: '2026-12-26T16:04:03.535540+00:00'
 ```
 
 Девять сувениров, один поезд и пять секунд на ответ. Что стояло на полке до того, как там появился билет?
