@@ -1210,7 +1210,7 @@ media:
 - path: assets/video/vual-r15-ryzhik.mp4
   sha256: 577d1e2b52b1821b42e44394299003be04e04e5d96ee4e2fc098c179dc9bedea
   role: video
-status: draft
+status: published
 publish_at_msk: '19:00'
 title: Рыжик взял след
 youtube_title: Лис учуял клад. Видишь след лапы? | Вуаль города
@@ -1220,6 +1220,7 @@ youtube_tags:
 - Лис
 - ПоискКладов
 youtube_privacy: public
+published_at: '2026-12-29T17:29:33.270076+00:00'
 ```
 
 Рыжик заметил кое-что под вуалью. Сможешь разглядеть отпечаток лапы на карте до того, как появится подсказка?
