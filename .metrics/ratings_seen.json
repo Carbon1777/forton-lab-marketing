@@ -83,6 +83,10 @@
         "sum": 15
       }
     },
+    "google_play": {
+      "count": 14,
+      "no_text": 11
+    },
     "rustore": {
       "no_comments": 19,
       "per_star_no_text": {
@@ -185,6 +189,10 @@
         "sum": 0
       }
     },
+    "google_play": {
+      "count": 7,
+      "no_text": 2
+    },
     "rustore": {
       "no_comments": 70,
       "per_star_no_text": {
@@ -223,6 +231,10 @@
         "no_text_sum": 25,
         "sum": 39
       }
+    },
+    "google_play": {
+      "count": 9,
+      "no_text": 4
     },
     "rustore": {
       "no_comments": 97,
@@ -264,6 +276,23 @@
         "3": 0,
         "4": 0,
         "5": 0
+      }
+    }
+  },
+  "vual-goroda": {
+    "app_store": {
+      "ru": {
+        "count": 2,
+        "histogram": [
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "no_text": 0,
+        "no_text_sum": 0,
+        "sum": 10
       }
     }
   }

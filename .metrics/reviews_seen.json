@@ -219,8 +219,13 @@
     "rustore": []
   },
   "vual-goroda": {
-    "app_store": [],
-    "google_play": [],
+    "app_store": [
+      "14967668150",
+      "14958970265"
+    ],
+    "google_play": [
+      "12cc927a-acf2-4ca3-af1a-628ecf571802"
+    ],
     "rustore": []
   }
 }
