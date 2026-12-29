@@ -30,6 +30,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
         with:
+          # A queued run must see the previous run's publication markers.
+          ref: ${{ github.ref }}
           fetch-depth: 0   # need full history for rebase before push
 
       - name: Setup Python
