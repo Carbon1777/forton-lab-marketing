@@ -1022,7 +1022,8 @@ media:
 - path: assets/posts/2026-12/diktum-dec29-lichnyy-vopros.png
   sha256: 7ef068255c0ca2d3c05ecbb47cbc883c26ce95393d9c0f1fd9ddb9086b71f3dc
   role: image
-status: draft
+status: published
+published_at: '2026-12-29T09:04:36.906470+00:00'
 ```
 
 За праздничным столом тебе задают личный вопрос. В голове уже три версии ответа, и каждая длиннее самого вопроса. 🎙
