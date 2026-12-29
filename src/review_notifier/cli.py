@@ -25,8 +25,8 @@ quick 260626-ozg.
     - App Store — iTunes lookup ``userRatingCount``/``averageUserRating`` по
       стране минус текстовые отзывы RSS этой страны.
     - RuStore — ``/comment/statistic`` (``ratingsNoComments`` + per-star).
-    - Google Play — НЕВОЗМОЖНО: API отдаёт только отзывы с текстом, а
-      GCS-отчёты reviews/ratings сервис-аккаунту недоступны.
+    - Google Play — API отдаёт только отзывы с текстом. Рост числа оценок
+      на витрине RU проверяется повторным замером, без атрибуции отдельным людям.
     Состояние — watermark в ``.metrics/ratings_seen.json``. Карточка App Store
     только когда выросли ОБА счётчика: и «без текста» (lookup − RSS), и общее
     число оценок; это гасит и лаг RSS↔lookup, и пустую ленту RSS при живых
@@ -51,9 +51,10 @@ from src.review_notifier import ratings_summary
 from src.store_metrics import asc, play, rustore
 from src.store_metrics.models import Product
 
-# Centry/Lucea/Unia закрыты и сняты со сторов (2026-10-01) — убраны из опроса.
+# Centry и Unia закрыты. Для нового продукта с недавними отзывами заранее
+# добавьте в reviews_seen.json пустые списки, иначе сработает тихий baseline.
 PRODUCTS: Final[list[Product]] = [
-    "diktum", "lapulya", "listvia", "lucea",
+    "diktum", "lapulya", "listvia", "lucea", "vual-goroda",
 ]
 SEEN_PATH: Final[Path] = Path(".metrics/reviews_seen.json")
 # Состояние счётчиков оценок без текста — рядом с seen (тот же каталог).
@@ -73,6 +74,7 @@ PRODUCT_LABELS: Final[dict[str, str]] = {
     "lapulya": "Лапуля",
     "listvia": "Листвия",
     "lucea": "Lucea",
+    "vual-goroda": "Вуаль города",
 }
 
 
@@ -165,7 +167,8 @@ def format_card(review: dict, product: str) -> str:
     product_label = PRODUCT_LABELS.get(product, product)
     store_label = STORE_LABELS.get(review.get("store", ""), review.get("store", ""))
     author = html.escape(str(review.get("author") or "Аноним"))
-    text = html.escape(str(review.get("text") or ""))
+    body = str(review.get("text") or "")
+    text = html.escape(body if len(body) <= 3600 else body[:3599] + "…")
     date = review.get("date")
 
     lines = [
@@ -203,14 +206,14 @@ def send_card(card: str) -> bool:
             },
             timeout=15,
         )
-        if r.status_code == 200:
+        if r.status_code == 200 and r.json().get("ok") is True:
             return True
         sys.stderr.write(
-            f"ERROR: TG sendMessage HTTP {r.status_code}: {r.text[:200]}\n"
+            f"ERROR: TG sendMessage HTTP {r.status_code}\n"
         )
         return False
-    except requests.RequestException as exc:
-        sys.stderr.write(f"ERROR: TG send failed: {exc!r}\n")
+    except (requests.RequestException, ValueError) as exc:
+        sys.stderr.write(f"ERROR: TG send failed: {type(exc).__name__}\n")
         return False
 
 
@@ -412,6 +415,34 @@ def compute_rustore_rating_events(
     return [event], new_state
 
 
+def google_play_growth(state: dict, snapshot: dict | None) -> dict | None:
+    """Рост оценок на витрине RU. Пропуски и откаты счётчика не создают событий.
+
+    У Google число оценок может колебаться даже при неизменных отзывах.
+    Требуем два свежих замера выше максимума и вычитаем прирост отзывов.
+    """
+    if not snapshot or snapshot.get("empty"):
+        return None
+    count, reviews = snapshot["ratings"], snapshot["reviews"]
+    if not 0 <= reviews <= count:
+        return None
+    current = {"count": count, "no_text": count - reviews}
+    prev = state.setdefault("google_play", current)
+    delta = min(current[k] - prev[k] for k in ("count", "no_text"))
+    if delta <= 0:
+        prev.pop("candidate", None)
+        prev["count"] = max(prev["count"], count)
+        return None
+    candidate = prev.get("candidate")
+    if not candidate:
+        prev["candidate"] = current
+        return None
+    confirmed = {k: min(current[k], candidate[k]) for k in current}
+    delta = min(confirmed[k] - prev[k] for k in confirmed)
+    state["google_play"] = {"count": confirmed["count"], "no_text": prev["no_text"] + delta}
+    return {"store": "google_play", "delta": delta, "total": confirmed["count"]}
+
+
 def _plural_ratings(n: int) -> str:
     if n % 10 == 1 and n % 100 != 11:
         return "новая оценка"
@@ -427,6 +458,12 @@ def format_rating_card(event: dict, product: str) -> str:
     if event.get("country"):
         store_label = f"{store_label} ({event['country'].upper()})"
     delta = int(event["delta"])
+    if event["store"] == "google_play":
+        return (
+            f"⭐ <b>{html.escape(product_label)} · Google Play (RU)</b>\n"
+            f"На витрине стало больше оценок (+{delta} за вычетом отзывов). "
+            f"Всего оценок — {event['total']}."
+        )
     head = "Новая оценка" if delta == 1 else f"+{delta} {_plural_ratings(delta)}"
     lines = [
         f"⭐ <b>{head}</b> · {html.escape(product_label)} · {html.escape(store_label)}",
@@ -535,13 +572,23 @@ def _collect_reviews(product: str) -> list[dict]:
 # Main orchestration
 # ===================================================================
 
-def _send_safely(card: str, what: str) -> None:
+def _send_safely(card: str, what: str) -> bool:
     """Отправить карточку; любая ошибка → stderr, наружу не выходит."""
     try:
-        if not send_card(card):
-            sys.stderr.write(f"WARN: card not sent ({what})\n")
+        if send_card(card):
+            return True
+        sys.stderr.write(f"WARN: card not sent ({what})\n")
     except Exception as exc:  # noqa: BLE001 — одна не валит остальные
-        sys.stderr.write(f"ERROR: card send raised ({what}): {exc!r}\n")
+        sys.stderr.write(f"ERROR: card send raised ({what}): {type(exc).__name__}\n")
+    return False
+
+
+def _deliver_rating(product: str, event: dict, state: dict) -> bool:
+    # Только числовые данные. Не сохраняем в публичном репозитории текст отзыва.
+    if _send_safely(format_rating_card(event, product), f"rating {product}/{event['store']}"):
+        return True
+    state.setdefault("pending_ratings", []).append(event)
+    return False
 
 
 def main(
@@ -567,6 +614,7 @@ def _poll_and_send(
     seen = load_seen(seen_path)
     ratings_state = load_seen(ratings_path)
     summary: list[str] = []
+    failures = 0
 
     for product in PRODUCTS:
         all_reviews = _collect_reviews(product)
@@ -574,22 +622,24 @@ def _poll_and_send(
             store_reviews = [r for r in all_reviews if r.get("store") == store]
             new, baseline = find_new(seen, product, store, store_reviews)
             sent = 0
+            failed_ids = set()
             if not baseline:
                 for r in new:
                     if not is_fresh(r):
                         continue  # старый «новый» — засеется молча ниже
-                    _send_safely(
-                        format_card(r, product),
-                        f"product={product} store={store} id={r['review_id']}",
-                    )
-                    sent += 1
+                    if _send_safely(format_card(r, product), f"{product}/{store}"):
+                        sent += 1
+                    else:
+                        failed_ids.add(r["review_id"])
+            failures += len(failed_ids)
             summary.append(
                 f"{product}/{store}: {len(store_reviews)} reviews, "
                 f"{'baseline' if baseline else f'{sent} sent'}"
             )
-            # Засеять/обновить seen ВСЕМИ отзывами этого прогона (новые+старые),
-            # даже в baseline — это и есть baseline-засев.
-            update_seen(seen, product, store, store_reviews)
+            # При отказе TG повторяем только недоставленные отзывы.
+            update_seen(seen, product, store, [
+                r for r in store_reviews if r["review_id"] not in failed_ids
+            ])
 
         previous_app_store = ratings_state.get(product, {}).get("app_store", {})
         events, ratings_state[product] = _collect_ratings(
@@ -598,27 +648,35 @@ def _poll_and_send(
         for ev in events:
             # Страница витрины дополняет карточку только если уже загрузилась.
             _add_app_store_stars(ev, previous_app_store, pages.get(product, {}))
-            _send_safely(
-                format_rating_card(ev, product),
-                f"rating product={product} store={ev['store']}",
-            )
+        state = ratings_state[product]
+        events = state.pop("pending_ratings", []) + events
         if events:
-            summary.append(f"{product}: {len(events)} rating card(s)")
+            sent = sum(_deliver_rating(product, ev, state) for ev in events)
+            failures += len(events) - sent
+            summary.append(f"{product}: {sent} rating card(s) sent")
 
     save_seen(seen_path, seen)
     # Сводка оценок для дашборда студии (quick 261111-rts) — never raises.
     try:
-        ratings_summary.write_summary(
+        fresh = ratings_summary.write_summary(
             seen_path.parent / ratings_summary.SUMMARY_NAME, PRODUCTS, seen,
             app_store_pages=pages,
         )
         _save_app_store_histograms(ratings_state, pages)
+        for product, stores in (fresh or {}).items():
+            state = ratings_state[product]
+            event = google_play_growth(state, stores.get("google_play"))
+            if event:
+                if _deliver_rating(product, event, state):
+                    summary.append(f"{product}/google_play: rating card sent")
+                else:
+                    failures += 1
     except Exception as exc:  # noqa: BLE001
         sys.stderr.write(f"WARN: ratings summary failed: {exc!r}\n")
     save_seen(ratings_path, ratings_state)
     # Сводка в лог — чтобы «тихий ноль» по стору было видно в GH Actions.
     print("\n".join(summary))
-    return 0
+    return 2 if failures else 0
 
 
 if __name__ == "__main__":  # pragma: no cover

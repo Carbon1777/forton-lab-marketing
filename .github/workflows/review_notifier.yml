@@ -1,7 +1,7 @@
 name: review_notifier
 
 # Review notifier (quick 260626-ozg, 2026-06-26).
-#   Несколько раз в день тянет per-review списки по 6 продуктам × 3 сторам
+#   Несколько раз в день тянет per-review списки по 5 продуктам × 3 сторам
 #   (App Store iTunes RSS, Google Play androidpublisher, RuStore comment API),
 #   определяет НОВЫЕ отзывы (которых ещё не видел через .metrics/reviews_seen.json)
 #   и шлёт каждый новый отзыв отдельной HTML-карточкой в TG-канал «Планировщик».
@@ -18,7 +18,7 @@ name: review_notifier
 #   только резерв (concurrency + seen-state не дают дублей).
 #   Минута 17 (не ровный час) — анти-drift GH Actions.
 #
-# Оценки без текста (App Store lookup + RuStore statistic) — state в
+# Оценки без текста (App Store lookup + RuStore statistic + витрина Google Play) — state в
 #   .metrics/ratings_seen.json, коммитится вместе с reviews_seen.json.
 #
 # Сводка оценок для дашборда студии (quick 261111-rts) — .metrics/ratings_summary.json:
@@ -50,6 +50,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
         with:
+          # Прогон из очереди должен видеть отправки предыдущего прогона.
+          ref: ${{ github.ref }}
           fetch-depth: 1
           token: ${{ secrets.BOT_DISPATCH_PAT }}
 
@@ -70,14 +72,11 @@ jobs:
 
           # ------------ Apple App Store — iTunes RSS reviews (no auth) -----------
           # RSS отзывы не требуют ASC API Key — только numeric app id per продукт.
-          # ASC_APP_ID_LISTVIA — НОВЫЙ опциональный секрет: если не заведён,
-          # Apple-отзывы по Листвии просто пропускаются (мягкая деградация),
-          # остальные продукты работают. Centry/Unia убраны 2026-10-01; Lucea вернулась
-          # с релизом 2.0 (2026-10).
           ASC_APP_ID_DIKTUM: ${{ secrets.ASC_APP_ID_DIKTUM }}
           ASC_APP_ID_LAPULYA: ${{ secrets.ASC_APP_ID_LAPULYA }}
           ASC_APP_ID_LISTVIA: ${{ secrets.ASC_APP_ID_LISTVIA }}
           ASC_APP_ID_LUCEA: ${{ secrets.ASC_APP_ID_LUCEA }}
+          ASC_APP_ID_VUAL_GORODA: "6842176700"
 
           # ------------ Google Play — androidpublisher v3 reviews ---------------
           # Reviews via androidpublisher v3 (тот же Service Account что
@@ -88,6 +87,7 @@ jobs:
           GPLAY_PACKAGE_LAPULYA: ${{ secrets.GPLAY_PACKAGE_LAPULYA }}
           GPLAY_PACKAGE_LISTVIA: ${{ secrets.GPLAY_PACKAGE_LISTVIA }}
           GPLAY_PACKAGE_LUCEA: ${{ secrets.GPLAY_PACKAGE_LUCEA }}
+          GPLAY_PACKAGE_VUAL_GORODA: "ru.fortonlab.vualgoroda"
 
           # ------------ RuStore — comment API via JWS auth ----------------------
           # Reviews via JWS RSA-SHA512 auth + paginated
@@ -99,7 +99,17 @@ jobs:
           RUSTORE_PACKAGE_LAPULYA: ${{ secrets.RUSTORE_PACKAGE_LAPULYA }}
           RUSTORE_PACKAGE_LISTVIA: ${{ secrets.RUSTORE_PACKAGE_LISTVIA }}
           RUSTORE_PACKAGE_LUCEA: ${{ secrets.RUSTORE_PACKAGE_LUCEA }}
-        run: PYTHONPATH=. python -m src.review_notifier.cli
+          RUSTORE_PACKAGE_VUAL_GORODA: "ru.fortonlab.vualgoroda"
+        id: notify
+        run: |
+          # Код 2 означает частичный отказ. Сначала сохраняем успешные отправки.
+          rc=0
+          PYTHONPATH=. python -m src.review_notifier.cli || rc=$?
+          if [ "$rc" = 2 ]; then
+            echo "partial=true" >> "$GITHUB_OUTPUT"
+          else
+            exit "$rc"
+          fi
 
       - name: Commit updated seen state
         env:
@@ -117,5 +127,15 @@ jobs:
             exit 0
           fi
           git commit -m "auto: review notifier seen state [skip ci]"
-          git pull --rebase
-          git push
+          for attempt in 1 2 3; do
+            git pull --rebase
+            if git push; then exit 0; fi
+            sleep "$attempt"
+          done
+          exit 1
+
+      - name: Report incomplete delivery
+        if: steps.notify.outputs.partial == 'true'
+        run: |
+          echo "::error::Часть уведомлений не доставлена. Следующий опрос повторит отправку."
+          exit 1

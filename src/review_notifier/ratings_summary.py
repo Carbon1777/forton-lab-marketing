@@ -230,8 +230,8 @@ def merge(prev: dict, fresh: dict[str, dict[str, dict | None]], now: str) -> dic
 def write_summary(
     path: Path, products: list[str], seen: dict, *,
     app_store_pages: dict[str, AppStorePages] | None = None,
-) -> None:
-    """Собрать сводку и записать файл. Никогда не падает наружу."""
+) -> dict[str, dict[str, dict | None]]:
+    """Записать сводку и вернуть только свежие данные без подстановки кэша."""
     try:
         prev = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     except (ValueError, OSError):
@@ -261,3 +261,4 @@ def write_summary(
         )
     except OSError as exc:
         sys.stderr.write(f"WARN: ratings summary not written: {exc!r}\n")
+    return fresh

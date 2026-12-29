@@ -146,7 +146,7 @@ def _app_id_for(product: Product) -> str:
     для продукта → raise; gather._collect_stores ловит → StoreSnapshot(
     installs=None, error) (мягкая деградация), остальные продукты не страдают.
     """
-    key = f"ASC_APP_ID_{product.upper()}"
+    key = f"ASC_APP_ID_{product.upper().replace('-', '_')}"
     val = os.environ.get(key, "").strip()
     if not val:
         raise RuntimeError(f"{key} not set")

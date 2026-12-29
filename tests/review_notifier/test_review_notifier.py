@@ -423,10 +423,16 @@ def test_main_one_send_failure_continues(monkeypatch, tmp_path):
 
     monkeypatch.setattr(rn, "send_card", flaky)
     rc = rn.main(seen_path=p)  # must not raise
-    assert rc == 0
+    assert rc == 2
     assert len(calls) == 2  # both attempted despite first raising
     seen = rn.load_seen(p)
-    assert set(seen["diktum"]["app_store"]) == {"seed", "n1", "n2"}
+    assert set(seen["diktum"]["app_store"]) == {"seed", "n2"}
+    retries = []
+    monkeypatch.setattr(rn, "send_card", lambda card: retries.append(card) or True)
+    assert rn.main(seen_path=p) == 0
+    assert retries == [calls[0]]
+    assert rn.main(seen_path=p) == 0
+    assert len(retries) == 1
 
 
 # ===================================================================
@@ -753,3 +759,82 @@ def test_main_sends_before_slow_storefront_and_reuses_page_for_summary(monkeypat
     assert saved["histogram"] == [2, 0, 0, 0, 3]
     summary = rn.load_seen(tmp_path / ratings_summary.SUMMARY_NAME)
     assert summary["products"]["listvia"]["app_store"]["stars"]["5"] == 3
+
+
+def test_active_products_wired_to_workflow(monkeypatch):
+    workflow = Path(".github/workflows/review_notifier.yml").read_text()
+    assert set(rn.PRODUCTS) == set(rn.PRODUCT_LABELS) == {
+        "diktum", "lapulya", "listvia", "lucea", "vual-goroda",
+    }
+    for product in rn.PRODUCTS:
+        for prefix, resolve in (
+            ("GPLAY_PACKAGE", play._package_for),
+            ("RUSTORE_PACKAGE", rustore._package_for),
+            ("ASC_APP_ID", asc._app_id_for),
+        ):
+            key = prefix + "_" + product.upper().replace("-", "_")
+            assert f" {key}:" in workflow
+            monkeypatch.setenv(key, "123")
+            assert resolve(product) == "123"
+
+
+def test_vual_backfill_and_retry_only_rejected(monkeypatch, tmp_path):
+    p = tmp_path / "seen.json"
+    product = "vual-goroda"
+    rn.save_seen(p, {product: {store: [] for store in rn.STORES}})
+    monkeypatch.setattr(rn, "PRODUCTS", [product])
+    monkeypatch.setattr(rn, "_collect_reviews", lambda _: [
+        _review("a"), _review("b"), _review("c", store="google_play"),
+    ])
+    sent = []
+    results = iter([True, True, False, True])
+    monkeypatch.setattr(rn, "send_card", lambda card: sent.append(card) or next(results))
+    assert rn.main(seen_path=p) == 2
+    assert rn.load_seen(p)[product]["google_play"] == []
+    assert rn.main(seen_path=p) == 0
+    assert rn.main(seen_path=p) == 0
+    assert len(sent) == 4 and sent[2] == sent[3]
+    assert "Вуаль города · Google Play" in sent[3]
+
+
+def test_rating_retry_survives_missing_source(monkeypatch, tmp_path):
+    p = tmp_path / "seen.json"
+    monkeypatch.setattr(rn, "PRODUCTS", ["diktum"])
+    monkeypatch.setattr(rn, "_collect_reviews", lambda _: [])
+    events = iter([[{"store": "app_store", "country": "ru", "delta": 1, "total": 3},
+                    {"store": "rustore", "delta": 1}], [], []])
+    monkeypatch.setattr(rn, "_collect_ratings", lambda product, reviews, state:
+                        (next(events), dict(state.get(product, {}))))
+    sent = []
+    monkeypatch.setattr(rn, "send_card", lambda card: sent.append(card) or len(sent) > 1)
+    assert rn.main(seen_path=p) == 2
+    assert rn.main(seen_path=p) == 0
+    assert rn.main(seen_path=p) == 0
+    assert len(sent) == 3 and sent[0] == sent[2]
+    assert "pending_ratings" not in rn.load_seen(tmp_path / "ratings_seen.json")["diktum"]
+
+
+def test_google_play_requires_confirmed_growth_beyond_review_count():
+    state = {}
+
+    def sample(count, reviews):
+        return rn.google_play_growth(state, {"ratings": count, "reviews": reviews})
+
+    assert sample(9, 5) is None
+    assert sample(10, 6) is None  # текстовый отзыв
+    assert sample(17, 6) is None
+    assert rn.google_play_growth(state, None) is None
+    assert rn.google_play_growth(state, {"empty": True}) is None
+    assert sample(9, 5) is None
+    assert sample(10, 5) is None
+    assert sample(11, 6) is None
+    assert sample(11, 6) == {"store": "google_play", "delta": 1, "total": 11}
+    assert sample(11, 6) is None
+
+
+def test_send_requires_positive_telegram_ack(monkeypatch):
+    monkeypatch.setenv("TG_PLANNER_BOT_TOKEN", "test")
+    monkeypatch.setenv("TG_OWNER_CHAT_ID", "test")
+    for ok in (False, True):
+        monkeypatch.setattr(rn.requests, "post", lambda *a, **k: _mock_response({"ok": ok}))
+        assert rn.send_card("test") is ok

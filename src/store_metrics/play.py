@@ -111,7 +111,7 @@ def _package_for(product: Product) -> str:
     HOTFIX 2026-05-15: strip env values — GH Secret storage may include
     trailing whitespace that breaks GCS blob path matching.
     """
-    key = f"GPLAY_PACKAGE_{product.upper()}"
+    key = f"GPLAY_PACKAGE_{product.upper().replace('-', '_')}"
     val = os.environ.get(key, "").strip()
     if not val:
         raise RuntimeError(f"{key} not set")
