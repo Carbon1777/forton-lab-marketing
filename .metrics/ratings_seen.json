@@ -59,13 +59,6 @@
       },
       "ru": {
         "count": 17,
-        "histogram": [
-          1,
-          0,
-          1,
-          0,
-          15
-        ],
         "no_text": 13,
         "no_text_sum": 63,
         "sum": 79
@@ -114,13 +107,6 @@
       },
       "ru": {
         "count": 2,
-        "histogram": [
-          0,
-          0,
-          0,
-          0,
-          2
-        ],
         "no_text": 1,
         "no_text_sum": 5,
         "sum": 10
@@ -165,13 +151,6 @@
       },
       "ru": {
         "count": 6,
-        "histogram": [
-          2,
-          0,
-          0,
-          0,
-          4
-        ],
         "no_text": 3,
         "no_text_sum": 8,
         "sum": 22
@@ -220,13 +199,6 @@
       },
       "ru": {
         "count": 8,
-        "histogram": [
-          0,
-          0,
-          0,
-          1,
-          7
-        ],
         "no_text": 5,
         "no_text_sum": 25,
         "sum": 39
@@ -283,13 +255,6 @@
     "app_store": {
       "ru": {
         "count": 2,
-        "histogram": [
-          0,
-          0,
-          0,
-          0,
-          2
-        ],
         "no_text": 0,
         "no_text_sum": 0,
         "sum": 10
