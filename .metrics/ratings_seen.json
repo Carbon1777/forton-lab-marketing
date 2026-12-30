@@ -295,6 +295,10 @@
         "sum": 10
       }
     },
+    "google_play": {
+      "count": 5,
+      "no_text": 4
+    },
     "rustore": {
       "no_comments": 0,
       "per_star_no_text": {
