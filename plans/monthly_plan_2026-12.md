@@ -1054,7 +1054,8 @@ media:
 - path: assets/posts/2026-12/vual-dec31-marshrut-dlya-dvoikh.png
   sha256: db52138e93ee8bd08cd9a071b66a72b456b18aa5402cb08e984d130e705520dc
   role: image
-status: draft
+status: published
+published_at: '2026-12-31T10:32:05.526235+00:00'
 ```
 
 По дороге домой есть здание, мимо которого ты проходил десятки раз. Попробуй вспомнить, что там было раньше. Если не получается, это уже повод посмотреть на него иначе. 🏙
