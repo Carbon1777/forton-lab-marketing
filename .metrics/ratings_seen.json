@@ -283,13 +283,6 @@
     "app_store": {
       "ru": {
         "count": 2,
-        "histogram": [
-          0,
-          0,
-          0,
-          0,
-          2
-        ],
         "no_text": 0,
         "no_text_sum": 0,
         "sum": 10
