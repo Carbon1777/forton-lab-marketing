@@ -1,0 +1,47 @@
+name: Restore dimensions for Forton Lab Telegram post 237
+on:
+  push:
+    branches: [codex/telegram-237-aspect]
+    paths: [.github/workflows/telegram-237.yml]
+permissions:
+  contents: read
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /published/2026-12-31-forton-new-year-2027.md
+            /assets/video/forton-new-year-2027.mp4
+            /assets/video/forton-new-year-2027-thumb.jpg
+      - run: pip install requests
+      - name: Edit only the approved post in place
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, requests, sys
+          from pathlib import Path
+          title="forton-new-year-2027"
+          raw=Path("published/2026-12-31-"+title+".md").read_text()
+          caption=raw.split("\n---\n",1)[1].strip()
+          assert caption.startswith("Друзья, с Новым 2027 годом!") and len(caption)==472
+          v=Path("assets/video/"+title+".mp4").read_bytes()
+          assert hashlib.sha256(v).hexdigest()=="772ad80d415bc4da9c6777988581d48ad433737f85fd231bc11b460ab05d88fb"
+          thumb=Path("assets/video/"+title+"-thumb.jpg").read_bytes()
+          media=dict(type="video",media="attach://movie",thumbnail="attach://thumb",width=1080,height=1920,duration=14,supports_streaming=True,caption=caption)
+          try:
+              reply=requests.post("https://api.telegram.org/bot"+os.environ["TG_BOT_TOKEN"]+"/editMessageMedia",
+                  data={"chat_id":"@fortonlab","message_id":237,"media":json.dumps(media,ensure_ascii=False)},
+                  files={"movie":(title+".mp4",v,"video/mp4"),"thumb":("thumb.jpg",thumb,"image/jpeg")},timeout=150).json()
+          except Exception as e:
+              sys.exit(type(e).__name__)
+          if not reply.get("ok"): sys.exit(reply.get("description","Edit failed"))
+          result=reply["result"]
+          print(result["chat"]["username"],result["message_id"],result["caption"]==caption,{k:result["video"].get(k) for k in ["width","height","duration","file_size"]})
+          assert result["video"]["height"]==1920 and result["video"]["width"]==1080
+          PY
