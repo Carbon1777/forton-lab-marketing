@@ -282,10 +282,17 @@
   "vual-goroda": {
     "app_store": {
       "ru": {
-        "count": 3,
-        "no_text": 1,
-        "no_text_sum": 5,
-        "sum": 15
+        "count": 4,
+        "histogram": [
+          0,
+          0,
+          0,
+          0,
+          4
+        ],
+        "no_text": 2,
+        "no_text_sum": 10,
+        "sum": 20
       }
     },
     "google_play": {
